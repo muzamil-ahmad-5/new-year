@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-script: "Great Vibes", cursive;
+  --color-midnight: #070517;
+  --color-navy-deep: #0b102d;
+  --color-purple-royal: #210e42;
+  --color-gold-light: #fef0a6;
+  --color-gold: #e5b84b;
+  --color-gold-deep: #a67419;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    min-height: 100dvh;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background:
+      radial-gradient(circle at 20% 15%, rgba(92, 42, 168, 0.32), transparent 46%),
+      radial-gradient(circle at 82% 20%, rgba(229, 184, 75, 0.14), transparent 40%),
+      radial-gradient(circle at 50% 88%, rgba(28, 45, 110, 0.45), transparent 52%),
+      linear-gradient(160deg, #060414 0%, #10092a 38%, #0a102e 72%, #190b33 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+/* Luxurious glassmorphism card */
+.glass-panel {
+  background: linear-gradient(145deg, rgba(28, 18, 56, 0.68), rgba(12, 16, 44, 0.62));
+  border: 1px solid rgba(245, 208, 107, 0.24);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 238, 178, 0.18),
+    0 0 40px rgba(120, 62, 200, 0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.gold-text {
+  background: linear-gradient(110deg, #f8d878 0%, #fff4c2 28%, #d49d2a 52%, #ffe899 78%, #b9801c 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 5.5s linear infinite;
+}
+
+.gold-glow {
+  text-shadow:
+    0 0 22px rgba(244, 198, 79, 0.55),
+    0 0 56px rgba(229, 170, 42, 0.35),
+    0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+.gold-button {
+  background: linear-gradient(125deg, #b87e1b 0%, #f1c75b 42%, #fff0a8 56%, #d99f2c 88%);
+  background-size: 200% auto;
+  color: #160c24;
+  box-shadow:
+    0 10px 30px rgba(229, 184, 75, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 0.2s ease, box-shadow 0.25s ease, background-position 0.5s ease;
+}
+
+.gold-button:hover {
+  background-position: right center;
+  box-shadow:
+    0 14px 40px rgba(245, 202, 85, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.gold-frame {
+  background: linear-gradient(135deg, #9d6b13 0%, #f6d776 30%, #fff2b2 50%, #c98f22 72%, #f4d06b 100%);
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, 0.55),
+    0 0 38px rgba(242, 196, 78, 0.32),
+    inset 0 0 0 1px rgba(255, 250, 214, 0.6);
+}
+
+@keyframes goldShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+
+@keyframes slowOrbit {
+  0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+  50% { transform: translateY(-10px) rotate(1.5deg); }
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.92); opacity: 0.65; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.7) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.92;
+  }
+  80% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translateY(-105vh) translateX(var(--heart-drift, 28px)) scale(1.18) rotate(var(--heart-rot, 16deg));
+    opacity: 0;
+  }
+}
+
+.animate-float-gentle {
+  animation: slowOrbit 4.8s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.6s ease-out infinite;
+}
+
+.animate-float-heart {
+  animation: floatHeart var(--heart-duration, 9s) linear forwards;
+}
+
+/* 3D Helpers */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.perspective-stage {
+  perspective: 1100px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-gentle,
+  .animate-pulse-ring,
+  .gold-text {
+    animation: none;
+  }
+}
